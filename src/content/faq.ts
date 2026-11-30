@@ -1,0 +1,23 @@
+import type { Page } from "../lib/types.js";
+
+const qa: [string, string][] = [
+  ["Czym Zenit różni się od zwykłego openSUSE?", "Pakiety i aktualizacje pochodzą z openSUSE. Zenit dodaje własny pełnoekranowy instalator z wyborem środowisk graficznych, przygotowany system live, opcjonalny wariant atomowy i możliwość wyboru initu."],
+  ["Którą bazę wybrać na początek?", "Tumbleweed – to wartość domyślna i tu dostępne są wszystkie środowiska. Jeśli ważniejsza jest stabilność, rozważ Leap; pamiętaj, że kilka środowisk (np. Hyprland, COSMIC) jest tam niedostępnych."],
+  ["Czy mogę zainstalować kilka środowisk graficznych?", "Tak. Na ekranie wyboru środowiska zaznacz kilka kart; pierwsze będzie domyślne. Przy każdym logowaniu możesz wybrać inne w display managerze."],
+  ["Czy instalacja działa bez internetu?", "Nie. Instalator wymaga połączenia, bo pobiera środowiska i pakiety z repozytoriów openSUSE."],
+  ["Hasło roota?", "Domyślnie takie samo jak hasło utworzonego użytkownika (opcja ponownego użycia hasła w kroku „Użytkownik”)."],
+  ["Czy mogę wypróbować system bez instalacji?", "Tak, jeśli obraz ma skonfigurowaną sesję live: w trybie <code>fullscreen</code> wybierz „Wypróbuj”, w <code>live-desktop</code> system startuje od razu do pulpitu."],
+  ["Jak zbudować własny obraz?", "W GitHub Actions: workflow „Zenit Linux ISO”, opcje opisane na stronie <a href=\"@pobieranie\">Pobieranie i budowa ISO</a>."],
+  ["Dlaczego workflow odmawia budowy (desktop)?", "Środowisko graficzne wybieramy w workflow tylko dla <code>installer_mode=live-desktop</code>. Przy <code>fullscreen</code> i <code>none</code> zostaw <code>desktop=none</code> – środowisko wybierze użytkownik w instalatorze."],
+  ["Dlaczego workflow odmawia budowy (atomic)?", "Tryb <code>atomic</code> wymaga sekretu albo zmiennej repozytorium (domyślnie <code>ZENIT_ATOMIC</code>). Dodaj ją w <em>Settings → Secrets and variables → Actions</em>."],
+  ["Czy mogę zmienić logo i kolory?", "Tak, w repozytorium strony kolory są w jednym pliku (<code>src/styles/theme.css</code>), a logo to plik <code>public/assets/logo.svg</code>. Logo Zenit nie jest jeszcze ostateczne."],
+  ["Gdzie zgłosić błąd?", "Zobacz <a href=\"@wspolpraca\">Współpraca i zgłaszanie błędów</a>."],
+];
+
+export const page: Page = {
+  slug: "faq",
+  title: "Najczęstsze pytania",
+  section: "Pomoc",
+  description: "Krótkie odpowiedzi na pytania, które padają najczęściej.",
+  body: qa.map(([q, a]) => `<h2>${q}</h2><p>${a}</p>`).join("\n"),
+};
