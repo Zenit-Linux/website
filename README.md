@@ -25,8 +25,7 @@ Jednorazowo włącz: *Settings → Pages → Build and deployment → Source: **
 ## Struktura
 
 ```
-site.config.ts            nazwa, wersja, ścieżka logo, linki do repozytoriów
-public/                   pliki kopiowane bez zmian (assets/logo.svg, .nojekyll)
+site.config.ts            nazwa, wersja, logo (wbudowany SVG), linki do repozytoriów
 src/content/              jedna strona dokumentacji = jeden plik .ts
 src/content/index-all.ts  lista stron i ich kolejność (menu, „Następna/Poprzednia”)
 src/data/desktops.ts      katalog środowisk graficznych instalatora
@@ -42,7 +41,7 @@ scripts/dev.ts            serwer podglądu
 Logo nie jest jeszcze ostateczne, dlatego wszystko jest odseparowane od treści:
 
 * **Kolory:** wyłącznie `src/styles/theme.css` – zmienne CSS (`--accent`, `--bg`, `--text`, …) dla motywu ciemnego, jasnego i automatycznego. Reszta CSS używa tylko tych zmiennych.
-* **Logo i favicon:** podmień `public/assets/logo.svg` (obecny plik to tymczasowy znak). Inna nazwa lub format → zmień `logo` i `favicon` w `site.config.ts`.
+* **Logo i favicon:** pole `logoSvg` w `site.config.ts` (kod SVG wbudowany w stronę jako data URI; obecny znak jest tymczasowy). Nie są potrzebne żadne pliki w `public/` ani `assets/`.
 * **Wersja dystrybucji:** `version` w `site.config.ts`.
 
 ## Dodawanie i edycja stron
