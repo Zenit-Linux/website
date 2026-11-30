@@ -1,0 +1,27 @@
+import type { Desktop } from "../lib/types.js";
+
+export const desktops: Desktop[] = [
+  { id: "plasma", name: "KDE Plasma", type: "X11 + Wayland", dm: "sddm", desc: "Nowoczesne, w pełni konfigurowalne środowisko. Domyślny wybór Zenit Linux.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#3DAEE9", recommended: true },
+  { id: "gnome", name: "GNOME", type: "Wayland + X11", dm: "gdm", desc: "Minimalistyczny, nowoczesny pulpit z widokiem Activities.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#3584E4", recommended: true },
+  { id: "xfce", name: "Xfce", type: "X11", dm: "sddm", desc: "Lekki, stabilny i szybki pulpit w klasycznym układzie.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#2E9AD6" },
+  { id: "wayfire", name: "Wayfire", type: "Wayland", dm: "sddm", desc: "Kompozytor Wayland w stylu Compiza: efekty, animacje, wtyczki.", bases: ["tumbleweed", "slowroll"], accent: "#E0A526" },
+  { id: "cosmic", name: "COSMIC", type: "Wayland", dm: "sddm", desc: "Nowe środowisko System76 napisane w Rust. Kafelkowanie i klasyczny pulpit.", bases: ["tumbleweed", "slowroll"], accent: "#63D0DF" },
+  { id: "lxde", name: "LXDE", type: "X11", dm: "sddm", desc: "Ultralekki pulpit dla starszych komputerów.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#5C9E31" },
+  { id: "lxqt", name: "LXQt", type: "X11 + Wayland", dm: "sddm", desc: "Lekkie środowisko oparte na Qt – szybkie i oszczędne.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#4CA3DD" },
+  { id: "blue", name: "Blue Environment", type: "Wkrótce", dm: "sddm", desc: "Własne środowisko Zenit Linux – w przygotowaniu. Placeholder.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#2F6BFF", placeholder: true },
+  { id: "mate", name: "MATE", type: "X11", dm: "sddm", desc: "Klasyczny pulpit w tradycji GNOME 2.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#87A752" },
+  { id: "cinnamon", name: "Cinnamon", type: "X11", dm: "sddm", desc: "Elegancki, tradycyjny pulpit znany z Linux Mint.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#9AC15E" },
+  { id: "budgie", name: "Budgie", type: "X11 + Wayland", dm: "sddm", desc: "Prosty i elegancki pulpit z panelem i widokiem Raven.", bases: ["tumbleweed", "slowroll"], accent: "#5294E2" },
+  { id: "enlightenment", name: "Enlightenment", type: "X11 + Wayland", dm: "sddm", desc: "Efektowny i bardzo oszczędny menedżer okien z półką (Shelf).", bases: ["tumbleweed", "slowroll", "leap"], accent: "#4CC9F0" },
+  { id: "sway", name: "Sway", type: "Wayland", dm: "sddm", desc: "Kafelkowy kompozytor Wayland zgodny z i3.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#4C7899" },
+  { id: "hyprland", name: "Hyprland", type: "Wayland", dm: "sddm", desc: "Kafelkowy kompozytor Wayland z płynnymi animacjami.", bases: ["tumbleweed", "slowroll"], accent: "#33CCFF" },
+  { id: "i3", name: "i3", type: "X11", dm: "sddm", desc: "Klasyczny kafelkowy menedżer okien sterowany z klawiatury.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#E8E8E8" },
+  { id: "openbox", name: "Openbox", type: "X11", dm: "sddm", desc: "Minimalistyczny menedżer okien z menu pod prawym przyciskiem.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#6FA8DC" },
+  { id: "fluxbox", name: "Fluxbox", type: "X11", dm: "sddm", desc: "Szybki menedżer okien z kartami i prostą konfiguracją.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#3F8FD6" },
+  { id: "icewm", name: "IceWM", type: "X11", dm: "sddm", desc: "Lekki menedżer okien w stylu klasycznych pulpitów.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#7AA2C9" },
+  { id: "jwm", name: "JWM", type: "X11", dm: "sddm", desc: "Joe's Window Manager – bardzo mały i szybki.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#C98A3B" },
+  { id: "awesome", name: "Awesome", type: "X11", dm: "sddm", desc: "Kafelkowy menedżer okien konfigurowany w Lua.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#5FA8D3" },
+  { id: "bspwm", name: "bspwm", type: "X11", dm: "sddm", desc: "Kafelkowy menedżer okien oparty na drzewie binarnym.", bases: ["tumbleweed", "slowroll", "leap"], accent: "#D96C75" },
+  { id: "qtile", name: "Qtile", type: "X11 + Wayland", dm: "sddm", desc: "Kafelkowy menedżer okien w całości napisany i konfigurowany w Pythonie.", bases: ["tumbleweed", "slowroll"], accent: "#4AA3A2" },
+  { id: "labwc", name: "Labwc", type: "Wayland", dm: "sddm", desc: "Stosowy kompozytor Wayland inspirowany Openboxem.", bases: ["tumbleweed", "slowroll"], accent: "#8FB6D9" },
+];
