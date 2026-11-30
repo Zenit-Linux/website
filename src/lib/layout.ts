@@ -11,9 +11,12 @@ export interface RenderCtx {
   assetV: string;
 }
 
+/** Logo jako data URI (z site.logoSvg) – bez zewnętrznych plików. */
+const logoUri = `data:image/svg+xml,${encodeURIComponent(site.logoSvg)}`;
+
 /** Rozwija "@slug" w href na prawdziwe adresy. */
 function resolveLinks(html: string, ctx: RenderCtx): string {
-  html = html.replace(/@@logo/g, `${ctx.base}${site.logo}`);
+  html = html.replace(/@@logo/g, logoUri);
   return html.replace(/href="@([a-z0-9-]*)(#[^"]*)?"/g, (_m, slug: string, hash?: string) => {
     if (slug !== "" && !ctx.pages.some((p) => p.slug === slug)) throw new Error(`Nieznany link wewnętrzny: @${slug}`);
     return `href="${pageUrl(ctx.base, slug)}${hash ?? ""}"`;
@@ -27,7 +30,7 @@ function head(ctx: RenderCtx, page: Page): string {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="${ctx.base}${site.favicon}">
+<link rel="icon" href="${logoUri}">
 <link rel="stylesheet" href="${ctx.base}assets/site.css?v=${ctx.assetV}">
 <script>try{var t=localStorage.getItem("zenit-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="module" src="${ctx.base}assets/site.js?v=${ctx.assetV}" defer></script>`;
@@ -36,7 +39,7 @@ function head(ctx: RenderCtx, page: Page): string {
 function header(ctx: RenderCtx): string {
   return `<header class="site-header">
   <button class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">Menu</button>
-  <a class="brand" href="${ctx.base}"><img src="${ctx.base}${site.logo}" alt="" width="32" height="32"><span>${esc(site.name)}</span><small>${esc(site.version)}</small></a>
+  <a class="brand" href="${ctx.base}"><img src="${logoUri}" alt="" width="32" height="32"><span>${esc(site.name)}</span><small>${esc(site.version)}</small></a>
   <div class="header-spacer"></div>
   <nav class="top-links" aria-label="Linki zewnętrzne">
     <a href="${site.repos.distro}">Kod dystrybucji</a>
