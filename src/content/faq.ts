@@ -10,7 +10,7 @@ const qa: [string, string][] = [
   ["Jak zbudować własny obraz?", "W GitHub Actions: workflow „Zenit Linux ISO”, opcje opisane na stronie <a href=\"@pobieranie\">Pobieranie i budowa ISO</a>."],
   ["Dlaczego workflow odmawia budowy (desktop)?", "Środowisko graficzne wybieramy w workflow tylko dla <code>installer_mode=live-desktop</code>. Przy <code>fullscreen</code> i <code>none</code> zostaw <code>desktop=none</code> – środowisko wybierze użytkownik w instalatorze."],
   ["Dlaczego workflow odmawia budowy (atomic)?", "Tryb <code>atomic</code> wymaga sekretu albo zmiennej repozytorium (domyślnie <code>ZENIT_ATOMIC</code>). Dodaj ją w <em>Settings → Secrets and variables → Actions</em>."],
-  ["Czy mogę zmienić logo i kolory?", "Tak, w repozytorium strony kolory są w jednym pliku (<code>src/styles/theme.css</code>), a logo to plik <code>public/assets/logo.svg</code>. Logo Zenit nie jest jeszcze ostateczne."],
+  ["Czy mogę zmienić logo i kolory?", "Tak, w repozytorium strony kolory są w jednym pliku (<code>src/styles/theme.css</code>), a logo to kod SVG w polu <code>logoSvg</code> w pliku <code>site.config.ts</code>. Logo Zenit nie jest jeszcze ostateczne."],
   ["Gdzie zgłosić błąd?", "Zobacz <a href=\"@wspolpraca\">Współpraca i zgłaszanie błędów</a>."],
 ];
 
