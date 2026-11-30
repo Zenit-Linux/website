@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -68,7 +68,6 @@ async function main(): Promise<void> {
 
   await rm(dist, { recursive: true, force: true });
   await mkdir(path.join(dist, "assets"), { recursive: true });
-  await cp(path.join(root, "public"), dist, { recursive: true });
 
   // CSS i JS (TypeScript kompilowany i minifikowany przez esbuild)
   await esbuild({
