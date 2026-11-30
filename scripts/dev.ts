@@ -21,7 +21,7 @@ function rebuild(): void {
 rebuild();
 
 let timer: NodeJS.Timeout | undefined;
-for (const dir of ["src", "public", "site.config.ts"]) {
+for (const dir of ["src", "site.config.ts"]) {
   watch(path.join(root, dir), { recursive: true }, () => { clearTimeout(timer); timer = setTimeout(rebuild, 200); });
 }
 
