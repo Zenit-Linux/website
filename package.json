@@ -1,0 +1,21 @@
+{
+  "name": "zenit-linux-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dokumentacja Zenit Linux (TypeScript + HTML + CSS, generowana statycznie)",
+  "license": "GPL-3.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && tsx scripts/build.ts",
+    "dev": "tsx scripts/dev.ts",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
