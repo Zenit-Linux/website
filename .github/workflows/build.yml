@@ -1,1 +1,72 @@
+name: Build and deploy website
 
+# Buduje dokumentację (TypeScript + HTML + CSS → statyczne pliki w dist/) i publikuje ją w GitHub Pages.
+#  - push do main / ręczne uruchomienie: budowa + publikacja
+#  - pull request: tylko budowa (sprawdza typy, odnośniki i generowanie stron)
+#
+# Jednorazowo w repozytorium: Settings → Pages → Build and deployment → Source = "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Jedna publikacja naraz; nowsza zastępuje oczekującą, ale nie przerywa trwającej.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Konfiguracja Pages (adres i ścieżka bazowa)
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Instalacja zależności
+        run: npm ci
+
+      - name: Sprawdzenie typów (tsc)
+        run: npm run typecheck
+
+      - name: Budowa strony
+        run: npm run build
+        env:
+          # github.io/<org>/<repo>/ → "/<repo>/", własna domena → "/"
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
+      - name: Artefakt Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write      # publikacja w GitHub Pages
+      id-token: write   # weryfikacja pochodzenia wdrożenia
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publikacja w GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
