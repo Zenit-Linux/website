@@ -29,6 +29,6 @@ ${table(
 
 <h2>Poprawianie dokumentacji</h2>
 <p>Strona jest statyczna i budowana z modułów TypeScript – każda strona dokumentacji to jeden plik w <code>src/content/</code>. Instrukcja jest w README repozytorium <em>website</em>. Po scaleniu zmian do gałęzi głównej workflow publikuje nową wersję w GitHub Pages.</p>
-${callout("ok", "Dziękujemy", "<p>Zgłoszenia z prawdziwych instalacji są obecnie najcenniejszą pomocą – zobacz <a href=\"@ograniczenia\">Znane ograniczenia</a>.</p>")}
+${callout("ok", "Dziękujemy", "<p>Zgłoszenia z prawdziwych instalacji są obecnie najcenniejszą pomocą.</p>")}
 `,
 };
