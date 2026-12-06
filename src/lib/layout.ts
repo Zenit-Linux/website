@@ -11,12 +11,12 @@ export interface RenderCtx {
   assetV: string;
 }
 
-/** Logo jako data URI (z site.logoSvg) – bez zewnętrznych plików. */
-const logoUri = `data:image/svg+xml,${encodeURIComponent(site.logoSvg)}`;
+/** Adres pliku z katalogu images/ po zbudowaniu (kopiowane do assets/). */
+const asset = (ctx: RenderCtx, file: string): string => `${ctx.base}assets/${file}`;
 
 /** Rozwija "@slug" w href na prawdziwe adresy. */
 function resolveLinks(html: string, ctx: RenderCtx): string {
-  html = html.replace(/@@logo/g, logoUri);
+  html = html.replace(/@@logo-hero/g, asset(ctx, site.logo.hero)).replace(/@@logo/g, asset(ctx, site.logo.header));
   return html.replace(/href="@([a-z0-9-]*)(#[^"]*)?"/g, (_m, slug: string, hash?: string) => {
     if (slug !== "" && !ctx.pages.some((p) => p.slug === slug)) throw new Error(`Nieznany link wewnętrzny: @${slug}`);
     return `href="${pageUrl(ctx.base, slug)}${hash ?? ""}"`;
@@ -30,7 +30,7 @@ function head(ctx: RenderCtx, page: Page): string {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="${logoUri}">
+<link rel="icon" type="image/png" href="${asset(ctx, site.logo.favicon)}">
 <link rel="stylesheet" href="${ctx.base}assets/site.css?v=${ctx.assetV}">
 <script>try{var t=localStorage.getItem("zenit-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="module" src="${ctx.base}assets/site.js?v=${ctx.assetV}" defer></script>`;
@@ -39,7 +39,7 @@ function head(ctx: RenderCtx, page: Page): string {
 function header(ctx: RenderCtx): string {
   return `<header class="site-header">
   <button class="icon-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">Menu</button>
-  <a class="brand" href="${ctx.base}"><img src="${logoUri}" alt="" width="32" height="32"><span>${esc(site.name)}</span><small>${esc(site.version)}</small></a>
+  <a class="brand" href="${ctx.base}"><img src="${asset(ctx, site.logo.header)}" alt="" width="32" height="32"><span>${esc(site.name)}</span><small>${esc(site.version)}</small></a>
   <div class="header-spacer"></div>
   <nav class="top-links" aria-label="Linki zewnętrzne">
     <a href="${site.repos.distro}">Kod dystrybucji</a>
