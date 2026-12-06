@@ -15,7 +15,7 @@ export const page: Page = {
   <li><strong>Instalator na cały ekran.</strong> Po uruchomieniu obrazu nie trafiasz na pulpit, tylko od razu do instalatora (Calamares ze stylem Zenit). Możesz też wybrać wariant z pulpitem live.</li>
   <li><strong>Wybór środowiska w instalatorze.</strong> ${desktops.length - 1} środowisk graficznych i menedżerów okien; można zaznaczyć kilka naraz, a pierwsze staje się domyślne.</li>
   <li><strong>Trzy bazy openSUSE.</strong> Tumbleweed (ciągłe wydania), Slowroll (wolniejsze, ale też ciągłe) albo Leap (stabilne wydania punktowe).</li>
-  <li><strong>Btrfs domyślnie.</strong> Układ dysku z migawkami; alternatywnie ext4 lub XFS.</li>
+  <li><strong>Btrfs.</strong> Zenit Linux używa Btrfs – układ dysku z migawkami, bez wyboru innych systemów plików.</li>
   <li><strong>Wariant atomowy.</strong> Root tylko do odczytu, zmiany przez <code>transactional-update</code>, migawki snapper i możliwość cofnięcia.</li>
   <li><strong>Wybór initu.</strong> Obraz można zbudować z <code>zenitd</code> (domyślnie) albo z <code>systemd</code>.</li>
   <li><strong>BIOS i UEFI.</strong> Obraz uruchamia się w obu trybach.</li>
@@ -37,10 +37,10 @@ ${table(
     ["Nazwa pliku ISO", "<code>zenit-2026.11-x86_64.iso</code>"],
   ],
 )}
-<p>To wartości domyślne. Przy budowie w GitHub Actions możesz zmienić bazę, init, tryb instalatora i wariant atomowy – opisuje to strona <a href="@pobieranie">Pobieranie i budowa ISO</a>. Język samego instalatora wybierasz na pierwszym ekranie.</p>
+<p>To wartości domyślne. Przy budowie w GitHub Actions możesz zmienić bazę, init, tryb instalatora i wariant atomowy – opisuje to strona <a href="@forki#opcje-workflow">Tworzenie forków Zenit Linux</a>. Język samego instalatora wybierasz na pierwszym ekranie.</p>
 
 <h2>Kto za to odpowiada</h2>
 <p>Zenit Linux jest rozwijany w organizacji <a href="https://github.com/Zenit-Linux">Zenit-Linux</a> na GitHubie. Konfiguracja obrazu jest w repozytorium <a href="https://github.com/Zenit-Linux/Zenit">Zenit</a>, a instalator w repozytorium <a href="https://github.com/Zenit-Linux/Installer">Installer</a>.</p>
-${callout("warn", "Stan projektu", "<p>Zenit Linux jest młody. Część elementów (instalator pod prawdziwym Calamares, wariant atomowy, zenitd w instalatorze) nie była jeszcze uruchamiana na sprzęcie. Szczegóły: <a href=\"@ograniczenia\">Znane ograniczenia</a>.</p>")}
+${callout("warn", "Stan projektu", "<p>Zenit Linux jest młody. Część elementów (instalator pod prawdziwym Calamares, wariant atomowy, zenitd w instalatorze) nie była jeszcze uruchamiana na sprzęcie.</p>")}
 `,
 };
