@@ -16,7 +16,7 @@ export const page: Page = {
   <li>Instalator tworzy konfigurację <code>snapper</code> dla roota i migawkę początkową.</li>
   <li>Plik <code>/etc/zenit/atomic</code> oznacza system jako atomowy.</li>
 </ul>
-${callout("note", "Wymagany Btrfs", "<p>Migawki opierają się na Btrfs, który jest domyślnym systemem plików instalatora. Wybierając wariant atomowy, nie zmieniaj go na ext4 ani XFS.</p>")}
+${callout("note", "Btrfs", "<p>Migawki opierają się na Btrfs, którego Zenit Linux używa na każdej instalacji.</p>")}
 
 <h2>Polecenie <code>zenit-atomic</code></h2>
 <p>To nakładka na <code>transactional-update</code> i <code>snapper</code>. Działa tylko w systemie atomowym (inaczej zgłasza, że brakuje <code>/etc/zenit/atomic</code>).</p>
@@ -44,7 +44,7 @@ sudo zenit-atomic rollback 12   # wróć do migawki nr 12
 sudo zenit-atomic reboot`, "przykład")}
 
 <h2>Budowa obrazu atomowego</h2>
-<p>Wybierz <code>mode=atomic</code> w workflow i przygotuj sekret lub zmienną repozytorium z kluczem podpisu – patrz <a href="@pobieranie#sekret-dla-trybu-atomic">Pobieranie i budowa ISO</a>. Obok ISO powstanie plik <code>.atomic.sig</code>; jak go sprawdzić, opisuje <a href="@weryfikacja">Weryfikacja obrazu</a>.</p>
+<p>Wybierz <code>mode=atomic</code> w workflow i przygotuj sekret lub zmienną repozytorium z kluczem podpisu – patrz <a href="@forki#sekret-dla-trybu-atomic">Tworzenie forków Zenit Linux</a>. Obok ISO powstanie plik <code>.atomic.sig</code>; jak go sprawdzić, opisuje <a href="@weryfikacja">Weryfikacja obrazu</a>.</p>
 ${callout("warn", "Nie sprawdzono na sprzęcie", "<p>Wariant atomowy nie był jeszcze uruchamiany w prawdziwej instalacji. Przed użyciem na ważnym komputerze przetestuj go w maszynie wirtualnej.</p>")}
 `,
 };
