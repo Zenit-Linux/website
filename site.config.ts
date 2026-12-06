@@ -1,16 +1,16 @@
 export const site = {
   name: "Zenit Linux",
-  tagline: "Dystrybucja oparta na openSUSE, z instalatorem na cały ekran",
+  tagline: "Strona dla Zenit Linux",
   lang: "pl",
   /**
-   * Logo i favicon jako kod SVG wbudowany w stronę (data URI) – nie wymaga żadnych
-   * plików w repozytorium. Aby zmienić logo, podmień ten SVG.
+   * Logo i favicon – pliki z katalogu images/ (kopiowane do assets/ przy budowie).
+   * Oryginał to images/logo.png; pozostałe to jego przycięte, zmniejszone wersje.
    */
-  logoSvg:
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-    '<rect width="64" height="64" rx="14" fill="#d4a93a"/>' +
-    '<path d="M16 18h32v7L26 41h22v7H16v-7l22-16H16z" fill="#1a1405"/>' +
-    "</svg>",
+  logo: {
+    header: "logo.png",
+    hero: "logo.png",
+    favicon: "logo.png",
+  },
   github: "https://github.com/Zenit-Linux",
   repos: {
     distro: "https://github.com/Zenit-Linux/Zenit",
@@ -19,6 +19,20 @@ export const site = {
   },
   /** Aktualna wersja dystrybucji (distro.version z manifestu obrazu). */
   version: "2026.11",
+  /**
+   * Obrazy do pobrania (strona „Pobieranie”). Gdy będą gotowe, wpisz tu adres (url),
+   * rozmiar i sumę SHA-256 – przycisk zmieni się z „Wkrótce” na działający link.
+   */
+  downloads: [
+    {
+      name: "Zenit Linux 2026.11 (x86_64)",
+      desc: "Obraz ISO z pełnoekranowym instalatorem. Środowisko graficzne wybierasz podczas instalacji.",
+      file: "zenit-2026.11-x86_64.iso",
+      url: "",
+      size: "",
+      sha256: "",
+    },
+  ] as { name: string; desc: string; file: string; url: string; size: string; sha256: string }[],
 };
 
 export type SiteConfig = typeof site;
