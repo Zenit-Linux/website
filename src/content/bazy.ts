@@ -29,6 +29,6 @@ ${table(
 ${callout("warn", "Do zweryfikowania", "<p>Adresy repozytoriów Leap i Slowroll oraz nazwa pakietu wydania Leap 16 mają być sprawdzone przy pierwszej budowie obrazu na tych bazach. Jeśli budowa Leap się nie powiedzie, zgłoś to w repozytorium Zenit.</p>")}
 
 <h2>Zmiana bazy</h2>
-<p>Bazę wybierasz przy budowie obrazu (opcja <code>base</code>, a dla Leap także <code>leap_version</code>), patrz <a href="@pobieranie">Pobieranie i budowa ISO</a>. Zainstalowanego systemu nie przełączasz na inną bazę instalatorem; służą do tego mechanizmy openSUSE.</p>
+<p>Bazę wybierasz przy budowie obrazu (opcja <code>base</code>, a dla Leap także <code>leap_version</code>), patrz <a href="@forki#opcje-workflow">Tworzenie forków Zenit Linux</a>. Zainstalowanego systemu nie przełączasz na inną bazę instalatorem; służą do tego mechanizmy openSUSE.</p>
 `,
 };
