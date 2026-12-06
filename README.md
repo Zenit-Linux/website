@@ -2,7 +2,7 @@
 
 Źródła strony z dokumentacją **Zenit Linux**: TypeScript + HTML + CSS, generowane do statycznych plików i publikowane w GitHub Pages.
 
-Dokumentacja obejmuje dystrybucję i instalator (pobieranie ISO, instalacja, tryb live, środowiska graficzne, bazy openSUSE, system atomowy, konfiguracja). Narzędzia deweloperskie (zpm, zlb, Z#, zenitd) mają osobną dokumentację w swoich repozytoriach i **nie** są tu opisywane.
+Dokumentacja obejmuje dystrybucję i instalator (pobieranie ISO, instalacja, tryb live, środowiska graficzne, bazy openSUSE, system atomowy, tworzenie forków). Narzędzia deweloperskie (zpm, zlb, Z#, zenitd) mają osobną dokumentację w swoich repozytoriach i **nie** są tu opisywane.
 
 ## Szybki start
 
@@ -25,7 +25,8 @@ Jednorazowo włącz: *Settings → Pages → Build and deployment → Source: **
 ## Struktura
 
 ```
-site.config.ts            nazwa, wersja, logo (wbudowany SVG), linki do repozytoriów
+site.config.ts            nazwa, wersja, logo, obrazy do pobrania, linki do repozytoriów
+images/                   logo (logo.png – oryginał) i jego warianty używane przez stronę
 src/content/              jedna strona dokumentacji = jeden plik .ts
 src/content/index-all.ts  lista stron i ich kolejność (menu, „Następna/Poprzednia”)
 src/data/desktops.ts      katalog środowisk graficznych instalatora
@@ -38,11 +39,13 @@ scripts/dev.ts            serwer podglądu
 
 ## Zmiana kolorów i logo
 
-Logo nie jest jeszcze ostateczne, dlatego wszystko jest odseparowane od treści:
-
-* **Kolory:** wyłącznie `src/styles/theme.css` – zmienne CSS (`--accent`, `--bg`, `--text`, …) dla motywu ciemnego, jasnego i automatycznego. Reszta CSS używa tylko tych zmiennych.
-* **Logo i favicon:** pole `logoSvg` w `site.config.ts` (kod SVG wbudowany w stronę jako data URI; obecny znak jest tymczasowy). Nie są potrzebne żadne pliki w `public/` ani `assets/`.
+* **Kolory:** wyłącznie `src/styles/theme.css` – zmienne CSS (`--accent`, `--bg`, `--text`, …) dla motywu ciemnego, jasnego i automatycznego. Reszta CSS używa tylko tych zmiennych. Obecna paleta (granat, błękit, biel) pochodzi z logo.
+* **Logo i favicon:** pliki w katalogu `images/` (`logo.png` to pełny oryginał z przezroczystym tłem; `logo-512.png`, `logo-128.png` i `favicon-64.png` to jego zmniejszone wersje). Nazwy używanych plików są w polu `logo` w `site.config.ts`; build kopiuje je do `dist/assets/`.
 * **Wersja dystrybucji:** `version` w `site.config.ts`.
+
+## Dodawanie obrazów do pobrania
+
+Strona „Pobieranie” czyta listę `downloads` z `site.config.ts`. Dla każdego obrazu uzupełnij `url`, `size` i `sha256` – przycisk „Wkrótce” zamieni się wtedy w działający „Pobierz”. Aby dodać kolejny obraz (np. inną bazę), dopisz kolejny wpis do listy.
 
 ## Dodawanie i edycja stron
 
