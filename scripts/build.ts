@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build as esbuild } from "esbuild";
+import { site } from "../site.config.js";
 import { pages } from "../src/content/index-all.js";
 import { render404, renderPage, type RenderCtx } from "../src/lib/layout.js";
 import { pageUrl } from "../src/lib/pages.js";
@@ -78,6 +79,11 @@ async function main(): Promise<void> {
     entryPoints: { "assets/site": path.join(root, "src/styles/site.css") },
     outdir: dist, bundle: true, minify: true, logLevel: "warning",
   });
+
+  // Logo i favicon (katalog images/ → dist/assets/)
+  for (const file of Object.values(site.logo)) {
+    await copyFile(path.join(root, "images", file), path.join(dist, "assets", file));
+  }
 
   const hash = createHash("sha1");
   for (const f of ["assets/site.js", "assets/site.css"]) hash.update(await readFile(path.join(dist, f)));
