@@ -7,10 +7,10 @@ const qa: [string, string][] = [
   ["Czy instalacja działa bez internetu?", "Nie. Instalator wymaga połączenia, bo pobiera środowiska i pakiety z repozytoriów openSUSE."],
   ["Hasło roota?", "Domyślnie takie samo jak hasło utworzonego użytkownika (opcja ponownego użycia hasła w kroku „Użytkownik”)."],
   ["Czy mogę wypróbować system bez instalacji?", "Tak, jeśli obraz ma skonfigurowaną sesję live: w trybie <code>fullscreen</code> wybierz „Wypróbuj”, w <code>live-desktop</code> system startuje od razu do pulpitu."],
-  ["Jak zbudować własny obraz?", "W GitHub Actions: workflow „Zenit Linux ISO”, opcje opisane na stronie <a href=\"@pobieranie\">Pobieranie i budowa ISO</a>."],
+  ["Jak zbudować własny obraz?", "W GitHub Actions, w swoim forku: workflow „Zenit Linux ISO”, opcje opisane na stronie <a href=\"@forki#budowa-obrazu-w-forku\">Tworzenie forków Zenit Linux</a>. Gotowy obraz do pobrania znajdziesz na stronie <a href=\"@pobieranie\">Pobieranie</a>."],
   ["Dlaczego workflow odmawia budowy (desktop)?", "Środowisko graficzne wybieramy w workflow tylko dla <code>installer_mode=live-desktop</code>. Przy <code>fullscreen</code> i <code>none</code> zostaw <code>desktop=none</code> – środowisko wybierze użytkownik w instalatorze."],
   ["Dlaczego workflow odmawia budowy (atomic)?", "Tryb <code>atomic</code> wymaga sekretu albo zmiennej repozytorium (domyślnie <code>ZENIT_ATOMIC</code>). Dodaj ją w <em>Settings → Secrets and variables → Actions</em>."],
-  ["Czy mogę zmienić logo i kolory?", "Tak, w repozytorium strony kolory są w jednym pliku (<code>src/styles/theme.css</code>), a logo to kod SVG w polu <code>logoSvg</code> w pliku <code>site.config.ts</code>. Logo Zenit nie jest jeszcze ostateczne."],
+  ["Czy mogę zmienić logo i kolory?", "W swoim forku tak – zobacz <a href=\"@forki\">Tworzenie forków Zenit Linux</a>. W repozytorium strony kolory są w jednym pliku (<code>src/styles/theme.css</code>), a logo to pliki w katalogu <code>images/</code>."],
   ["Gdzie zgłosić błąd?", "Zobacz <a href=\"@wspolpraca\">Współpraca i zgłaszanie błędów</a>."],
 ];
 
