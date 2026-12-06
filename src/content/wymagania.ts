@@ -31,7 +31,7 @@ ${callout("warn", "Internet jest potrzebny", "<p>Wybrane środowiska graficzne i
 
 <h2>Zalecenia praktyczne</h2>
 <ul>
-  <li>Do wariantu atomowego potrzebujesz Btrfs i miejsca na migawki – nie zmniejszaj głównej partycji poniżej 20 GiB.</li>
+  <li>Zenit Linux używa Btrfs; w wariancie atomowym potrzebujesz miejsca na migawki – nie zmniejszaj głównej partycji poniżej 20 GiB.</li>
   <li>Lżejsze środowiska (Xfce, LXQt, LXDE, menedżery okien) sprawdzą się lepiej na słabszym sprzęcie niż Plasma czy GNOME.</li>
   <li>Karta Wi-Fi może wymagać firmware; obraz zawiera pakiet <code>kernel-firmware-all</code> i narzędzia do połączeń sieciowych.</li>
 </ul>
