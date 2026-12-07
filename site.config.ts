@@ -7,9 +7,9 @@ export const site = {
    * Oryginał to images/logo.png; pozostałe to jego przycięte, zmniejszone wersje.
    */
   logo: {
-    header: "logo.png",
-    hero: "logo.png",
-    favicon: "logo.png",
+    header: "icon.png",
+    hero: "icon.png",
+    favicon: "icon.png",
   },
   github: "https://github.com/Zenit-Linux",
   repos: {
