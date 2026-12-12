@@ -29,7 +29,7 @@ ${table(
     ["<code>DISTRO_VERSION</code>", "Wersja", "<code>2026.11</code>"],
     ["<code>DISTRO_URL</code>, <code>DISTRO_SUPPORT_URL</code>, <code>DISTRO_BUGS_URL</code>, <code>DISTRO_NOTES_URL</code>", "Odnośniki pokazywane w instalatorze", "adresy URL"],
     ["<code>BASE</code>", "Baza openSUSE", "<code>tumbleweed</code> | <code>slowroll</code> | <code>leap</code>"],
-    ["<code>INIT</code>", "Init obrazu", "<code>zenitd</code> | <code>systemd</code>"],
+    ["<code>INIT</code>", "Init obrazu (domyślnie <code>systemd</code>; <code>zenitd</code> jest przeznaczony dla planowanej <a href=\"@edycja-eksperymentalna\">edycji eksperymentalnej</a>)", "<code>systemd</code> | <code>zenitd</code>"],
     ["<code>INSTALLER_MODE</code>", "Tryb instalatora", "<code>fullscreen</code> | <code>live-desktop</code>"],
     ["<code>ATOMIC</code>", "Wariant atomowy", "<code>true</code> | <code>false</code>"],
     ["<code>BOOTLOADER_ID</code>", "Nazwa wpisu rozruchowego (EFI)", "<code>zenit</code>"],
@@ -65,7 +65,7 @@ ${steps([
 <tr><td><code>leap_version</code></td><td>np. <code>16.0</code></td><td>Wersja Leap, w formacie <code>X.Y</code>. Używana tylko dla <code>base=leap</code>.</td></tr>
 <tr><td><code>mode</code></td><td><code>normal</code> (domyślnie), <code>atomic</code></td><td>Zwykły system albo atomowy. Wariant atomowy wymaga sekretu (patrz niżej) i jest opisany w <a href="@atomic">Systemie atomowym</a>.</td></tr>
 <tr><td><code>atomic_name</code></td><td>tekst</td><td>Nazwa sekretu lub zmiennej repozytorium dla trybu atomic. Puste oznacza <code>ZENIT_ATOMIC</code>.</td></tr>
-<tr><td><code>init</code></td><td><code>zenitd</code> (domyślnie), <code>systemd</code></td><td>Init zainstalowanego systemu i systemu live.</td></tr>
+<tr><td><code>init</code></td><td><code>systemd</code> (domyślnie), <code>zenitd</code></td><td>Init zainstalowanego systemu i systemu live. <code>zenitd</code> jest eksperymentalny – patrz <a href="@edycja-eksperymentalna">Edycja eksperymentalna</a>.</td></tr>
 <tr><td><code>host_image</code></td><td>tekst</td><td>Obraz kontenera budującego. Puste: Tumbleweed dla <code>tumbleweed</code> i <code>slowroll</code>, <code>leap:&lt;wersja&gt;</code> dla Leap.</td></tr>
 <tr><td><code>zenit_version</code></td><td>tekst</td><td>Wersja dystrybucji. Puste oznacza wersję z manifestu obrazu (obecnie 2026.11).</td></tr>
 <tr><td><code>zlb_source</code>, <code>zlb_version</code>, <code>zlb_ref</code></td><td>&nbsp;</td><td>Wybierają, skąd workflow pobiera narzędzie budujące obraz (gotowe wydanie albo kod źródłowy). Zwykle zostaw domyślne.</td></tr>
