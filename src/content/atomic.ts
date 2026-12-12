@@ -9,6 +9,8 @@ export const page: Page = {
   body: `
 <p>W wariancie atomowym katalog główny jest montowany <strong>tylko do odczytu</strong>. Zmiany w systemie (aktualizacje, instalacja i usuwanie pakietów) trafiają do <strong>nowej migawki</strong> Btrfs i wchodzą w życie po restarcie. Jeśli coś pójdzie źle, wracasz do poprzedniej migawki.</p>
 
+${callout("note", "Edycja eksperymentalna", "<p>Osobno planujemy niezmienną edycję z własnym initem <code>zenitd</code> – patrz <a href=\"@edycja-eksperymentalna\">Edycja eksperymentalna</a>. Ta strona dotyczy obecnego wariantu atomowego na systemd.</p>")}
+
 <h2>Jak to działa</h2>
 <ul>
   <li><code>/</code> ma w <code>fstab</code> opcję <code>ro</code>, a GRUB dostaje <code>ro</code> w parametrach jądra.</li>
