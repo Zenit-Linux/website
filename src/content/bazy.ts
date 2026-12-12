@@ -7,7 +7,7 @@ export const page: Page = {
   section: "System",
   description: "Tumbleweed, Slowroll albo Leap – którą bazę wybrać i co to zmienia w Zenit Linux.",
   body: `
-<p>Zenit Linux można zbudować na trzech wydaniach openSUSE. Baza wpływa na repozytoria, pakiet wydania i to, które środowiska graficzne są dostępne w instalatorze.</p>
+<p>Zenit Linux zazwyczaj bazuje na openSUSE <strong>Tumbleweed</strong>, ale można go zbudować na trzech wydaniach openSUSE. Baza wpływa na repozytoria, pakiet wydania i to, które środowiska graficzne są dostępne w instalatorze.</p>
 
 ${table(
   ["Baza", "Charakter", "Kiedy wybrać"],
