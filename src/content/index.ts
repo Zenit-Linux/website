@@ -13,7 +13,7 @@ export const page: Page = {
 <section class="hero">
   <div>
     <h1>${esc(site.name)}</h1>
-    <p class="lead">System na bazie openSUSE, który po starcie od razu pokazuje pełnoekranowy instalator. Środowisko graficzne wybierasz sam – spośród ${desktops.length - 1} dostępnych.</p>
+    <p class="lead">System na bazie openSUSE (zazwyczaj Tumbleweed), który po starcie od razu pokazuje pełnoekranowy instalator. Środowisko graficzne wybierasz sam – spośród ${desktops.length - 1} dostępnych.</p>
     <div class="cta">
       <a class="btn primary" href="@pobieranie">Pobierz Zenit Linux</a>
       <a class="btn" href="@instalacja">Zainstaluj system</a>
@@ -27,7 +27,7 @@ export const page: Page = {
 
 <div class="home-body">
   <dl class="facts">
-    <div><dt>Baza</dt><dd>openSUSE Tumbleweed · Slowroll · Leap</dd></div>
+    <div><dt>Baza</dt><dd>zazwyczaj openSUSE Tumbleweed (także Slowroll i Leap)</dd></div>
     <div><dt>Instalator</dt><dd>Calamares, pełny ekran</dd></div>
     <div><dt>System plików</dt><dd>Btrfs</dd></div>
     <div><dt>Init</dt><dd>systemd</dd></div>
