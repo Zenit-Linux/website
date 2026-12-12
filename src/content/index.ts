@@ -7,7 +7,7 @@ export const page: Page = {
   slug: "",
   title: "Strona główna",
   section: "Start",
-  description: "Dokumentacja dystrybucji Zenit Linux: pobieranie, instalacja, środowiska graficzne, system atomowy i tworzenie forków.",
+  description: "Dokumentacja dystrybucji Zenit Linux: pobieranie, instalacja, środowiska graficzne, system atomowy, edycja eksperymentalna i tworzenie forków.",
   landing: true,
   body: `
 <section class="hero">
@@ -30,6 +30,7 @@ export const page: Page = {
     <div><dt>Baza</dt><dd>openSUSE Tumbleweed · Slowroll · Leap</dd></div>
     <div><dt>Instalator</dt><dd>Calamares, pełny ekran</dd></div>
     <div><dt>System plików</dt><dd>Btrfs</dd></div>
+    <div><dt>Init</dt><dd>systemd</dd></div>
     <div><dt>Warianty</dt><dd>zwykły albo atomowy</dd></div>
   </dl>
 
@@ -40,6 +41,7 @@ export const page: Page = {
     <a class="card" href="@instalacja"><h3>Instalacja krok po kroku</h3><p>Każdy ekran instalatora, od powitania do pierwszego uruchomienia.</p></a>
     <a class="card" href="@srodowiska"><h3>Środowiska graficzne</h3><p>Pełna lista ${desktops.length - 1} środowisk z podziałem na bazy.</p></a>
     <a class="card" href="@atomic"><h3>System atomowy</h3><p>Root tylko do odczytu, migawki Btrfs i wycofywanie zmian.</p></a>
+    <a class="card" href="@edycja-eksperymentalna"><h3>Edycja eksperymentalna</h3><p>Planowana niezmienna edycja z własnym initem zenitd.</p></a>
     <a class="card" href="@forki"><h3>Tworzenie forków Zenit Linux</h3><p>Własna pochodna dystrybucja: nazwa, baza, logo i budowa obrazu.</p></a>
   </div>
 </div>`,
