@@ -8,13 +8,13 @@ export const page: Page = {
   section: "Start",
   description: "Krótki przegląd dystrybucji: na czym bazuje, co zawiera i czym różni się od zwykłego openSUSE.",
   body: `
-<p>Zenit Linux to dystrybucja oparta na <strong>openSUSE</strong>. Pakiety i aktualizacje pochodzą z repozytoriów openSUSE, a Zenit dokłada własny instalator, przygotowaną konfigurację systemu live oraz opcjonalny wariant atomowy.</p>
+<p>Zenit Linux to dystrybucja oparta na <strong>openSUSE</strong> – zazwyczaj na wydaniu <strong>Tumbleweed</strong>. Pakiety i aktualizacje pochodzą z repozytoriów openSUSE, a Zenit dokłada własny instalator, przygotowaną konfigurację systemu live oraz opcjonalny wariant atomowy.</p>
 
 <h2>Najważniejsze cechy</h2>
 <ul>
   <li><strong>Instalator na cały ekran.</strong> Po uruchomieniu obrazu nie trafiasz na pulpit, tylko od razu do instalatora (Calamares ze stylem Zenit). Możesz też wybrać wariant z pulpitem live.</li>
   <li><strong>Wybór środowiska w instalatorze.</strong> ${desktops.length - 1} środowisk graficznych i menedżerów okien; można zaznaczyć kilka naraz, a pierwsze staje się domyślne.</li>
-  <li><strong>Trzy bazy openSUSE.</strong> Tumbleweed (ciągłe wydania), Slowroll (wolniejsze, ale też ciągłe) albo Leap (stabilne wydania punktowe).</li>
+  <li><strong>Zazwyczaj Tumbleweed, ale możesz zmienić bazę.</strong> Domyślnie obraz bazuje na Tumbleweed (ciągłe wydania); dostępne są też Slowroll (wolniejsze, ale też ciągłe) albo Leap (stabilne wydania punktowe).</li>
   <li><strong>Btrfs.</strong> Zenit Linux używa Btrfs – układ dysku z migawkami, bez wyboru innych systemów plików.</li>
   <li><strong>Wariant atomowy.</strong> Root tylko do odczytu, zmiany przez <code>transactional-update</code>, migawki snapper i możliwość cofnięcia.</li>
   <li><strong>systemd jako init.</strong> Główny obraz Zenit Linux używa menedżera init <code>systemd</code>.</li>
