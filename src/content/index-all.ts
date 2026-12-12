@@ -9,6 +9,7 @@ import { page as trybLive } from "./tryb-live.js";
 import { page as srodowiska } from "./srodowiska.js";
 import { page as bazy } from "./bazy.js";
 import { page as atomic } from "./atomic.js";
+import { page as edycjaEksperymentalna } from "./edycja-eksperymentalna.js";
 import { page as weryfikacja } from "./weryfikacja.js";
 import { page as forki } from "./forki.js";
 import { page as faq } from "./faq.js";
@@ -18,6 +19,6 @@ import { page as wspolpraca } from "./wspolpraca.js";
 export const pages: Page[] = [
   home, wprowadzenie,
   pobieranie, wymagania, instalacja, dyski, trybLive, srodowiska,
-  bazy, atomic, weryfikacja, forki,
+  bazy, atomic, edycjaEksperymentalna, weryfikacja, forki,
   faq, wspolpraca,
 ];
