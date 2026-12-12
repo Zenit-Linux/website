@@ -1,7 +1,9 @@
 import type { Page } from "../lib/types.js";
 
 const qa: [string, string][] = [
-  ["Czym Zenit różni się od zwykłego openSUSE?", "Pakiety i aktualizacje pochodzą z openSUSE. Zenit dodaje własny pełnoekranowy instalator z wyborem środowisk graficznych, przygotowany system live, opcjonalny wariant atomowy i możliwość wyboru initu."],
+  ["Czym Zenit różni się od zwykłego openSUSE?", "Pakiety i aktualizacje pochodzą z openSUSE. Zenit dodaje własny pełnoekranowy instalator z wyborem środowisk graficznych, przygotowany system live, opcjonalny wariant atomowy. Init to systemd, a w planach jest też niezmienna edycja eksperymentalna z własnym initem zenitd."],
+  ["Jakiego initu używa Zenit Linux?", "Główny obraz używa <code>systemd</code>."],
+  ["Czym będzie edycja eksperymentalna?", "To planowana, niezmienna edycja Zenit Linux z własnym initem <code>zenitd</code>. Jest dopiero w planach i nie ma jeszcze obrazu do pobrania – zobacz <a href=\"@edycja-eksperymentalna\">Edycja eksperymentalna</a>."],
   ["Którą bazę wybrać na początek?", "Tumbleweed – to wartość domyślna i tu dostępne są wszystkie środowiska. Jeśli ważniejsza jest stabilność, rozważ Leap; pamiętaj, że kilka środowisk (np. Hyprland, COSMIC) jest tam niedostępnych."],
   ["Czy mogę zainstalować kilka środowisk graficznych?", "Tak. Na ekranie wyboru środowiska zaznacz kilka kart; pierwsze będzie domyślne. Przy każdym logowaniu możesz wybrać inne w display managerze."],
   ["Czy instalacja działa bez internetu?", "Nie. Instalator wymaga połączenia, bo pobiera środowiska i pakiety z repozytoriów openSUSE."],
