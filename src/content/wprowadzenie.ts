@@ -17,7 +17,8 @@ export const page: Page = {
   <li><strong>Trzy bazy openSUSE.</strong> Tumbleweed (ciągłe wydania), Slowroll (wolniejsze, ale też ciągłe) albo Leap (stabilne wydania punktowe).</li>
   <li><strong>Btrfs.</strong> Zenit Linux używa Btrfs – układ dysku z migawkami, bez wyboru innych systemów plików.</li>
   <li><strong>Wariant atomowy.</strong> Root tylko do odczytu, zmiany przez <code>transactional-update</code>, migawki snapper i możliwość cofnięcia.</li>
-  <li><strong>Wybór initu.</strong> Obraz można zbudować z <code>zenitd</code> (domyślnie) albo z <code>systemd</code>.</li>
+  <li><strong>systemd jako init.</strong> Główny obraz Zenit Linux używa menedżera init <code>systemd</code>.</li>
+  <li><strong>Edycja eksperymentalna (w planach).</strong> Planujemy niezmienną edycję z własnym initem <code>zenitd</code> – patrz <a href="@edycja-eksperymentalna">Edycja eksperymentalna</a>.</li>
   <li><strong>BIOS i UEFI.</strong> Obraz uruchamia się w obu trybach.</li>
 </ul>
 
@@ -28,7 +29,7 @@ ${table(
     ["Wersja", "2026.11"],
     ["Architektura", "<code>x86_64</code>"],
     ["Baza", "Tumbleweed"],
-    ["Init", "zenitd"],
+    ["Init", "systemd"],
     ["Tryb instalatora", "<code>fullscreen</code>"],
     ["System plików docelowy", "Btrfs"],
     ["Język i klawiatura w obrazie", "polski (<code>pl_PL.UTF-8</code>, układ <code>pl</code>)"],
@@ -37,10 +38,10 @@ ${table(
     ["Nazwa pliku ISO", "<code>zenit-2026.11-x86_64.iso</code>"],
   ],
 )}
-<p>To wartości domyślne. Przy budowie w GitHub Actions możesz zmienić bazę, init, tryb instalatora i wariant atomowy – opisuje to strona <a href="@forki#opcje-workflow">Tworzenie forków Zenit Linux</a>. Język samego instalatora wybierasz na pierwszym ekranie.</p>
+<p>To wartości domyślne. Przy budowie w GitHub Actions możesz zmienić bazę, tryb instalatora i wariant atomowy – opisuje to strona <a href="@forki#opcje-workflow">Tworzenie forków Zenit Linux</a>. Język samego instalatora wybierasz na pierwszym ekranie.</p>
 
 <h2>Kto za to odpowiada</h2>
 <p>Zenit Linux jest rozwijany w organizacji <a href="https://github.com/Zenit-Linux">Zenit-Linux</a> na GitHubie. Konfiguracja obrazu jest w repozytorium <a href="https://github.com/Zenit-Linux/Zenit">Zenit</a>, a instalator w repozytorium <a href="https://github.com/Zenit-Linux/Installer">Installer</a>.</p>
-${callout("warn", "Stan projektu", "<p>Zenit Linux jest młody. Część elementów (instalator pod prawdziwym Calamares, wariant atomowy, zenitd w instalatorze) nie była jeszcze uruchamiana na sprzęcie.</p>")}
+${callout("warn", "Stan projektu", "<p>Zenit Linux jest młody. Część elementów (instalator pod prawdziwym Calamares, wariant atomowy) nie była jeszcze uruchamiana na sprzęcie. Edycja eksperymentalna z <code>zenitd</code> jest dopiero w planach.</p>")}
 `,
 };
